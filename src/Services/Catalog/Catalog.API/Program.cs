@@ -1,10 +1,19 @@
+
+
 var builder = WebApplication.CreateBuilder(args);
 //services
-builder.Services.AddCarter();
-builder.Services.AddMediatR(congif =>
+var assembly = typeof(Program).Assembly;
+builder.Services.AddMediatR(config =>
 {
-    congif.RegisterServicesFromAssembly(typeof(Program).Assembly);
+    config.RegisterServicesFromAssembly(assembly);
+    config.AddOpenBehavior(typeof(ValidationBehavior<,>));
 });
+
+builder.Services.AddValidatorsFromAssembly(assembly);
+
+builder.Services.AddCarter();
+
+
 
 builder.Services.AddMarten(opts =>
 {

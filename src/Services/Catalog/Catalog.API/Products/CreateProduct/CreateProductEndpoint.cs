@@ -2,7 +2,6 @@
 {
     public record CreateProductRequest(string Name, List<string> Category, string Description, string ImageFile, decimal Price);
 
-    public record CreateProductResponse(Guid Id);
 
     public class CreateProductEndpoint : ICarterModule
     {
@@ -20,7 +19,7 @@
 
                 })
             .WithName("CreateProduct")
-            .Produces<CreateProductResponse>(StatusCodes.Status201Created)
+            .Produces<Result<Guid>>(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .WithSummary("Create Product")
             .WithDescription("Create Product");

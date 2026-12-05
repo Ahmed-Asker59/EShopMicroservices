@@ -1,7 +1,7 @@
 ﻿namespace Catalog.API.Products.GetProducts;
 
 //public record GetProductsRequest();
-public record GetProductsResponse(IEnumerable<Product> Products);
+
 
 public class GetProductsEndpoint : ICarterModule
 {
@@ -15,7 +15,7 @@ public class GetProductsEndpoint : ICarterModule
             return Results.Ok(result);
         })
         .WithName("GetProducts")
-        .Produces<GetProductsResponse>(StatusCodes.Status200OK)
+        .Produces<Result<IEnumerable<ProductResponse>>>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status400BadRequest)
         .WithSummary("Get Products")
         .WithDescription("Get Products");
