@@ -7,12 +7,12 @@ public record GetProductByIdQuery(Guid Id) : IQuery<ProductResponse>;
 
 
 internal class GetProductByIdQueryHandler
-    (IDocumentSession session, ILogger<GetProductByIdQueryHandler> logger)
+    (IDocumentSession session)
     : IQueryHandler<GetProductByIdQuery, ProductResponse>
 {
     public async Task<Result<ProductResponse>> Handle(GetProductByIdQuery query, CancellationToken cancellationToken)
     {
-        logger.LogInformation("GetProductByIdQueryHandler.Handle called with {@Query}", query);
+      
 
         var product = await session.LoadAsync<Product>(query.Id, cancellationToken);
 

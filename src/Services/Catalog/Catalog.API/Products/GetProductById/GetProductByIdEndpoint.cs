@@ -14,7 +14,7 @@ public class GetProductByIdEndpoint : ICarterModule
         {
             var result = await sender.Send(new GetProductByIdQuery(id));
 
-
+            if (result.IsFailure) return Results.NotFound(result.Error);
             return Results.Ok(result);
         })
         .WithName("GetProductById")

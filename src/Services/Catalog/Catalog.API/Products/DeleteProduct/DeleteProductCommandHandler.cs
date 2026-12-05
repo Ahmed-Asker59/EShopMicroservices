@@ -10,13 +10,12 @@ public class DeleteProductCommandValidator : AbstractValidator<DeleteProductComm
     }
 }
 internal class DeleteProductCommandHandler
-    (IDocumentSession session, ILogger<DeleteProductCommandHandler> logger)
+    (IDocumentSession session)
     : ICommandHandler<DeleteProductCommand, bool>
 {
     public async Task<Result<bool>> Handle(DeleteProductCommand command, CancellationToken cancellationToken)
     {
-        logger.LogInformation("DeleteProductCommandHandler.Handle called with {@Command}", command);
-
+      
         session.Delete<Product>(command.Id);
         await session.SaveChangesAsync(cancellationToken);
 

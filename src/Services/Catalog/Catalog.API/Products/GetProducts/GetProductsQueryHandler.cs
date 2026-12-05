@@ -1,17 +1,16 @@
 ﻿namespace Catalog.API.Products.GetProducts;
 
-public record GetProductsQuery() : IQuery<IEnumerable<ProductResponse>>;
+public record GetProductsQuery(int? PageNumber = 1, int? PageSize = 10) : IQuery<IEnumerable<ProductResponse>>;
 
 
 internal class GetProductsQueryHandler
-    (IDocumentSession session, ILogger<GetProductsQueryHandler> logger)
+    (IDocumentSession session)
     : IQueryHandler<GetProductsQuery, IEnumerable<ProductResponse>>
 {
     public async Task<Result<IEnumerable<ProductResponse>>> Handle(GetProductsQuery query, CancellationToken cancellationToken)
     {
-        logger.LogInformation("GetProductsQueryHandler.Handle called with {@Query}", query);
-
-        var products = await session.Query<Product>().ToListAsync(cancellationToken);
+        
+        var products = await session.Query<Product>().ToPagedListAsync(query.PageNumber ?? 1, query.PageSize ?? 10, cancellationToken); ;
 
         var response = products
             .Select(p => new ProductResponse(

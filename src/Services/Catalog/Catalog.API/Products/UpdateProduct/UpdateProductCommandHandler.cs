@@ -21,13 +21,12 @@ public class UpdateProductCommandValidator : AbstractValidator<UpdateProductComm
     }
 }
 internal class UpdateProductCommandHandler
-    (IDocumentSession session, ILogger<UpdateProductCommandHandler> logger)
+    (IDocumentSession session)
     : ICommandHandler<UpdateProductCommand, bool>
 {
     public async Task<Result<bool>> Handle(UpdateProductCommand command, CancellationToken cancellationToken)
     {
-        logger.LogInformation("UpdateProductHandler.Handle called with {@Command}", command);
-
+       
         var product = await session.LoadAsync<Product>(command.Id, cancellationToken);
 
         if (product is null)

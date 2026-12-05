@@ -17,6 +17,7 @@ public class UpdateProductEndpoint : ICarterModule
 
 
 
+                if (result.IsFailure) return Results.NotFound(result.Error);
                 return Results.Ok(result);
             })
             .WithName("UpdateProduct")
