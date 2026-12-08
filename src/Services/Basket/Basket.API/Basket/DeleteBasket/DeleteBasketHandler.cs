@@ -11,13 +11,13 @@ public class DeleteBasketCommandValidator : AbstractValidator<DeleteBasketComman
     }
 }
 
-public class DeleteBasketCommandHandler
+public class DeleteBasketCommandHandler(IBasketRepository respository)
     : ICommandHandler<DeleteBasketCommand, bool>
 {
     public async Task<Result<bool>> Handle(DeleteBasketCommand command, CancellationToken cancellationToken)
     {
-        // TODO: delete basket from database and cache       
 
+        await respository.DeleteBasket(command.UserName,cancellationToken);
 
         return true;
     }

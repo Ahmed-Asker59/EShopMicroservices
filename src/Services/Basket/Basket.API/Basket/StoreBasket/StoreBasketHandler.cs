@@ -1,6 +1,4 @@
-﻿
-
-namespace Basket.API.Basket.StoreBasket;
+﻿namespace Basket.API.Basket.StoreBasket;
 
 public record StoreBasketCommand(ShoppingCart Cart) : ICommand<StoreBasketResponse>;
 //public record StoreBasketResult(string UserName);
@@ -14,16 +12,16 @@ public class StoreBasketCommandValidator : AbstractValidator<StoreBasketCommand>
     }
 }
 
-public class StoreBasketCommandHandler
+public class StoreBasketCommandHandler(IBasketRepository respository)
     : ICommandHandler<StoreBasketCommand, StoreBasketResponse>
 {
     public async Task<Result<StoreBasketResponse>> Handle(StoreBasketCommand command, CancellationToken cancellationToken)
     {
         ShoppingCart cart = command.Cart;
 
-        //TODO: store basket in database (use Marten upsert - if exist = update, if not exist = insert)
+        await respository.StoreBasket(command.Cart, cancellationToken);
      
 
-        return new StoreBasketResponse("asker");
+        return new StoreBasketResponse(command.Cart.UserName);
     }
 }

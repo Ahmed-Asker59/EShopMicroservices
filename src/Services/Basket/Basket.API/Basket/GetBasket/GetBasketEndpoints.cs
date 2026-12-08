@@ -11,7 +11,7 @@ public class GetBasketEndpoints : ICarterModule
         app.MapGet("/basket/{userName}", async (string userName, ISender sender) =>
         {
             var result = await sender.Send(new GetBasketQuery(userName));
-
+            if (result.IsFailure) return Results.NotFound(result.Error);
             return Results.Ok(result);
         })
         .WithName("GetProductById")
